@@ -1,20 +1,26 @@
 
-/* ==========================================
-   SENAI TCC - IDENTIDADE NEON ROXA
-========================================== */
+/* FONTES */
 
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap');
+
+/* CORES PRINCIPAIS */
 
 :root {
-    --preto: #050309;
+    --preto: #05020a;
     --fundo: #0b0613;
-    --card: #130b20;
+    --fundo-card: #140b20;
     --roxo: #8b00ff;
-    --neon: #bd35ff;
+    --roxo-claro: #bd35ff;
     --magenta: #ec00ff;
     --branco: #ffffff;
-    --cinza: #b9afc5;
+    --cinza: #c5b9d0;
+
+    --brilho:
+        0 0 8px rgba(189, 53, 255, 0.7),
+        0 0 20px rgba(139, 0, 255, 0.35);
 }
+
+/* RESET GERAL */
 
 * {
     margin: 0;
@@ -24,6 +30,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -31,18 +38,38 @@ body {
     color: var(--branco);
     font-family: 'Inter', sans-serif;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
-/* ==========================================
-   MENU
-========================================== */
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
 
 header {
-    background: rgba(5, 3, 9, 0.96);
-    border-bottom: 1px solid var(--roxo);
-    padding: 20px 7%;
-    position: relative;
-    z-index: 10;
+    width: 100%;
+    padding: 18px 7%;
+
+    background: rgba(5, 2, 10, 0.96);
+    border-bottom: 1px solid rgba(189, 53, 255, 0.6);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    backdrop-filter: blur(12px);
 }
 
 nav {
@@ -54,37 +81,77 @@ nav {
 
 .logo {
     font-family: 'Orbitron', sans-serif;
-    font-size: 25px;
+    font-size: 23px;
     font-weight: 800;
+    letter-spacing: 1px;
     color: var(--branco);
 }
 
 .logo span {
-    color: var(--neon);
-    text-shadow: 0 0 15px var(--roxo);
+    color: var(--roxo-claro);
+    text-shadow: var(--brilho);
 }
 
-nav ul {
+#menu {
     display: flex;
-    gap: 30px;
+    align-items: center;
+    gap: 28px;
     list-style: none;
 }
 
-nav a {
+#menu a {
     color: var(--branco);
     text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
     transition: 0.3s;
+    position: relative;
 }
 
-nav a:hover,
-nav a.ativo {
-    color: var(--neon);
+#menu a:hover,
+#menu a.ativo {
+    color: var(--roxo-claro);
     text-shadow: 0 0 12px var(--magenta);
 }
 
-/* ==========================================
-   CONTEÚDO
-========================================== */
+#menu a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--magenta);
+    left: 0;
+    bottom: -7px;
+    box-shadow: var(--brilho);
+    transition: 0.3s;
+}
+
+#menu a:hover::after,
+#menu a.ativo::after {
+    width: 100%;
+}
+
+/* BOTÃO DO MENU MOBILE */
+
+#menu-button {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--roxo-claro);
+    color: white;
+    padding: 9px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 22px;
+    transition: 0.3s;
+}
+
+#menu-button:hover {
+    background: var(--roxo);
+    box-shadow: var(--brilho);
+}
+
+
 
 main {
     width: 86%;
@@ -93,71 +160,64 @@ main {
 }
 
 section {
-    padding: 75px 0;
+    padding: 80px 0;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
+    font-weight: 800;
     line-height: 1.2;
     margin-bottom: 20px;
 }
 
 h1 {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    font-weight: 800;
+    font-size: clamp(35px, 5vw, 65px);
 }
 
 h2 {
-    font-size: 2.2rem;
+    font-size: clamp(26px, 3vw, 38px);
+}
+
+h3 {
+    font-size: 21px;
 }
 
 p {
     color: var(--cinza);
-    margin-bottom: 18px;
+    margin-bottom: 15px;
 }
 
-/* ==========================================
-   PRIMEIRA PÁGINA - BANNER COM FUMAÇA
-========================================== */
+.destaque {
+    color: var(--roxo-claro);
+    text-shadow: 0 0 15px var(--roxo);
+}
+
 
 .hero-home {
-    position: relative;
-    min-height: 580px;
+    min-height: 650px;
+    width: 100%;
+
     display: flex;
     align-items: center;
-    padding: 70px 8%;
-    overflow: hidden;
+
+    padding: 80px 8%;
+
+    position: relative;
     isolation: isolate;
+    overflow: hidden;
 
-    background:
-        radial-gradient(ellipse at 75% 80%,
-        rgba(139, 0, 255, 0.25), transparent 40%),
-        linear-gradient(120deg,
-        #050309, #10051c, #050309);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(5, 2, 10, 0.75),
+            rgba(5, 2, 10, 0.12)
+        ),
+        url("../imagens/fumaca-roxa.webp");
 
-    border-bottom: 1px solid var(--roxo);
-}
-
-/* Efeito de fumaça roxa */
-
-.hero-home::before {
-    content: "";
-    position: absolute;
-    inset: -30%;
-    z-index: -1;
-    pointer-events: none;
-
-    background:
-        radial-gradient(ellipse at 15% 75%,
-        rgba(142, 0, 255, 0.48), transparent 28%),
-        radial-gradient(ellipse at 45% 95%,
-        rgba(185, 0, 255, 0.35), transparent 30%),
-        radial-gradient(ellipse at 85% 65%,
-        rgba(110, 0, 255, 0.40), transparent 32%),
-        radial-gradient(ellipse at 60% 20%,
-        rgba(90, 0, 150, 0.20), transparent 35%);
-
-    filter: blur(45px);
-    animation: fumaça 9s ease-in-out infinite alternate;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .hero-home::after {
@@ -167,77 +227,85 @@ p {
     z-index: -1;
     pointer-events: none;
 
-    background:
-        linear-gradient(
-        90deg,
-        rgba(5, 3, 9, 0.2),
-        transparent 70%
-        );
-}
-
-@keyframes fumaça {
-    0% {
-        transform: translate(-3%, 2%) scale(1);
-    }
-
-    50% {
-        transform: translate(3%, -2%) scale(1.08);
-    }
-
-    100% {
-        transform: translate(-1%, 3%) scale(1.04);
-    }
+    background: linear-gradient(
+        0deg,
+        rgba(5, 2, 10, 0.65),
+        transparent 35%,
+        transparent 75%,
+        rgba(5, 2, 10, 0.25)
+    );
 }
 
 .hero-conteudo {
-    max-width: 650px;
+    max-width: 700px;
     position: relative;
     z-index: 2;
 }
 
-.hero-conteudo span {
-    color: var(--neon);
+.hero-conteudo h1 span {
+    color: var(--roxo-claro);
+    text-shadow: 0 0 20px var(--roxo);
 }
 
 .hero-conteudo p {
     font-size: 18px;
+    max-width: 600px;
 }
 
-.hero-imagem {
-    max-width: 42%;
-    margin-left: auto;
-    filter: drop-shadow(0 0 25px var(--roxo));
-}
 
-/* ==========================================
-   BOTÕES NEON
-========================================== */
 
-.btn {
+.btn,
+.botao-interativo {
     display: inline-block;
-    padding: 14px 30px;
-    border: 2px solid var(--neon);
-    border-radius: 8px;
+    padding: 13px 28px;
 
     color: white;
+    background: rgba(139, 0, 255, 0.15);
+
+    border: 2px solid var(--roxo-claro);
+    border-radius: 8px;
+
     text-decoration: none;
     font-weight: 700;
+    cursor: pointer;
 
-    background: rgba(139, 0, 255, 0.12);
-    box-shadow: 0 0 12px rgba(189, 53, 255, 0.35);
+    box-shadow: 0 0 12px rgba(139, 0, 255, 0.3);
 
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
-.btn:hover {
+.btn:hover,
+.botao-interativo:hover {
     background: var(--roxo);
-    box-shadow: 0 0 25px var(--neon);
+    box-shadow: 0 0 25px var(--magenta);
     transform: translateY(-4px);
 }
 
-/* ==========================================
-   CARDS
-========================================== */
+/* EFEITO DE CLIQUE DO JAVASCRIPT */
+
+.botao-interativo.botao-clicado,
+.btn.botao-clicado {
+    transform: scale(0.94);
+    box-shadow: 0 0 30px var(--magenta);
+    background: var(--roxo);
+}
+
+
+
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.titulo-secao h2 {
+    text-shadow: 0 0 12px rgba(139, 0, 255, 0.5);
+}
+
+.titulo-secao span {
+    color: var(--roxo-claro);
+}
+
+
 
 .cards {
     display: grid;
@@ -246,60 +314,75 @@ p {
 }
 
 .card {
-    background: linear-gradient(145deg,
-    #170c25, #0b0613);
-
     padding: 30px;
-    border: 1px solid rgba(189, 53, 255, 0.65);
+
+    background: linear-gradient(
+        145deg,
+        #190d27,
+        #0c0614
+    );
+
+    border: 1px solid rgba(189, 53, 255, 0.5);
     border-radius: 15px;
 
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 0 22px rgba(189, 53, 255, 0.35);
-    border-color: var(--magenta);
+    transition: 0.35s ease;
 }
 
 .card h3 {
-    color: var(--neon);
+    color: var(--roxo-claro);
 }
 
-/* ==========================================
-   TÍTULOS DAS SEÇÕES
-========================================== */
-
-.titulo-secao {
-    text-align: center;
-    margin-bottom: 45px;
+.card p {
+    color: var(--cinza);
 }
 
-.titulo-secao h2 {
-    color: var(--branco);
-    text-shadow: 0 0 12px rgba(139, 0, 255, 0.5);
+/* EFEITO CONTROLADO PELO JAVASCRIPT */
+
+.card.card-ativo {
+    transform: translateY(-8px);
+    border-color: var(--magenta);
+
+    box-shadow:
+        0 0 12px rgba(189, 53, 255, 0.5),
+        0 0 28px rgba(139, 0, 255, 0.25);
 }
 
-.titulo-secao span {
-    color: var(--neon);
+
+
+.revelar {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
 }
 
-/* ==========================================
-   IMAGENS E VÍDEO
-========================================== */
-
-img {
-    max-width: 100%;
-    height: auto;
+.revelar.visivel {
+    opacity: 1;
+    transform: translateY(0);
 }
+
+
+
+.imagem-projeto {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--roxo-claro);
+    box-shadow: 0 0 15px rgba(139, 0, 255, 0.25);
+}
+
+
 
 .video-container {
     width: 100%;
     aspect-ratio: 16 / 9;
+
     overflow: hidden;
-    border: 1px solid var(--neon);
+
+    border: 1px solid var(--roxo-claro);
     border-radius: 15px;
-    box-shadow: 0 0 20px rgba(139, 0, 255, 0.3);
+
+    box-shadow: var(--brilho);
 }
 
 .video-container iframe {
@@ -308,55 +391,131 @@ img {
     border: none;
 }
 
-/* ==========================================
-   RODAPÉ
-========================================== */
 
-footer {
-    text-align: center;
-    padding: 40px 8%;
-    background: #0b0613;
-    border-top: 1px solid var(--roxo);
-    color: var(--cinza);
+
+#botao-topo {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--roxo);
+    color: white;
+
+    border: 1px solid var(--roxo-claro);
+    border-radius: 50%;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(15px);
+    transition: 0.3s;
+
+    box-shadow: var(--brilho);
+    z-index: 999;
 }
 
-/* ==========================================
-   RESPONSIVIDADE
-========================================== */
+#botao-topo.visivel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
 
-@media (max-width: 768px) {
+#botao-topo:hover {
+    background: var(--magenta);
+    box-shadow: 0 0 25px var(--magenta);
+}
+
+
+
+footer {
+    background: #0b0613;
+    border-top: 1px solid rgba(189, 53, 255, 0.6);
+
+    text-align: center;
+    padding: 40px 8%;
+    margin-top: 60px;
+}
+
+footer p {
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+
+
+@media (max-width: 900px) {
 
     header {
-        padding: 20px 5%;
+        padding: 18px 5%;
+    }
+
+    #menu-button {
+        display: block;
     }
 
     nav {
-        flex-direction: column;
+        position: relative;
     }
 
-    nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
+    #menu {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+
+        position: absolute;
+        top: calc(100% + 19px);
+        left: -5.5%;
+        width: 111%;
+
+        padding: 25px 7%;
+
+        background: rgba(11, 6, 19, 0.98);
+        border-bottom: 1px solid var(--roxo);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
     }
+
+    #menu.ativo {
+        display: flex;
+    }
+
+    #menu a {
+        display: block;
+        padding: 5px 0;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
 
     main {
         width: 90%;
     }
 
     .hero-home {
-        min-height: 500px;
+        min-height: 570px;
         padding: 50px 7%;
-    }
-
-    .hero-imagem {
-        max-width: 75%;
-        margin: 30px auto 0;
-    }
-
-    .hero-home {
-        flex-direction: column;
+        background-position: 60% center;
         text-align: center;
+    }
+
+    .hero-conteudo p {
+        font-size: 16px;
     }
 
     .cards {
@@ -364,6 +523,29 @@ footer {
     }
 
     section {
-        padding: 50px 0;
+        padding: 55px 0;
+    }
+
+    #botao-topo {
+        width: 43px;
+        height: 43px;
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
