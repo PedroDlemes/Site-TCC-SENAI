@@ -1,0 +1,369 @@
+
+/* ==========================================
+   SENAI TCC - IDENTIDADE NEON ROXA
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --preto: #050309;
+    --fundo: #0b0613;
+    --card: #130b20;
+    --roxo: #8b00ff;
+    --neon: #bd35ff;
+    --magenta: #ec00ff;
+    --branco: #ffffff;
+    --cinza: #b9afc5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--preto);
+    color: var(--branco);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   MENU
+========================================== */
+
+header {
+    background: rgba(5, 3, 9, 0.96);
+    border-bottom: 1px solid var(--roxo);
+    padding: 20px 7%;
+    position: relative;
+    z-index: 10;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--branco);
+}
+
+.logo span {
+    color: var(--neon);
+    text-shadow: 0 0 15px var(--roxo);
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    color: var(--branco);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.ativo {
+    color: var(--neon);
+    text-shadow: 0 0 12px var(--magenta);
+}
+
+/* ==========================================
+   CONTEÚDO
+========================================== */
+
+main {
+    width: 86%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+section {
+    padding: 75px 0;
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+}
+
+h2 {
+    font-size: 2.2rem;
+}
+
+p {
+    color: var(--cinza);
+    margin-bottom: 18px;
+}
+
+/* ==========================================
+   PRIMEIRA PÁGINA - BANNER COM FUMAÇA
+========================================== */
+
+.hero-home {
+    position: relative;
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(ellipse at 75% 80%,
+        rgba(139, 0, 255, 0.25), transparent 40%),
+        linear-gradient(120deg,
+        #050309, #10051c, #050309);
+
+    border-bottom: 1px solid var(--roxo);
+}
+
+/* Efeito de fumaça roxa */
+
+.hero-home::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse at 15% 75%,
+        rgba(142, 0, 255, 0.48), transparent 28%),
+        radial-gradient(ellipse at 45% 95%,
+        rgba(185, 0, 255, 0.35), transparent 30%),
+        radial-gradient(ellipse at 85% 65%,
+        rgba(110, 0, 255, 0.40), transparent 32%),
+        radial-gradient(ellipse at 60% 20%,
+        rgba(90, 0, 150, 0.20), transparent 35%);
+
+    filter: blur(45px);
+    animation: fumaça 9s ease-in-out infinite alternate;
+}
+
+.hero-home::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+        90deg,
+        rgba(5, 3, 9, 0.2),
+        transparent 70%
+        );
+}
+
+@keyframes fumaça {
+    0% {
+        transform: translate(-3%, 2%) scale(1);
+    }
+
+    50% {
+        transform: translate(3%, -2%) scale(1.08);
+    }
+
+    100% {
+        transform: translate(-1%, 3%) scale(1.04);
+    }
+}
+
+.hero-conteudo {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-conteudo span {
+    color: var(--neon);
+}
+
+.hero-conteudo p {
+    font-size: 18px;
+}
+
+.hero-imagem {
+    max-width: 42%;
+    margin-left: auto;
+    filter: drop-shadow(0 0 25px var(--roxo));
+}
+
+/* ==========================================
+   BOTÕES NEON
+========================================== */
+
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border: 2px solid var(--neon);
+    border-radius: 8px;
+
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+
+    background: rgba(139, 0, 255, 0.12);
+    box-shadow: 0 0 12px rgba(189, 53, 255, 0.35);
+
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--roxo);
+    box-shadow: 0 0 25px var(--neon);
+    transform: translateY(-4px);
+}
+
+/* ==========================================
+   CARDS
+========================================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: linear-gradient(145deg,
+    #170c25, #0b0613);
+
+    padding: 30px;
+    border: 1px solid rgba(189, 53, 255, 0.65);
+    border-radius: 15px;
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 22px rgba(189, 53, 255, 0.35);
+    border-color: var(--magenta);
+}
+
+.card h3 {
+    color: var(--neon);
+}
+
+/* ==========================================
+   TÍTULOS DAS SEÇÕES
+========================================== */
+
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.titulo-secao h2 {
+    color: var(--branco);
+    text-shadow: 0 0 12px rgba(139, 0, 255, 0.5);
+}
+
+.titulo-secao span {
+    color: var(--neon);
+}
+
+/* ==========================================
+   IMAGENS E VÍDEO
+========================================== */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.video-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--neon);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(139, 0, 255, 0.3);
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ==========================================
+   RODAPÉ
+========================================== */
+
+footer {
+    text-align: center;
+    padding: 40px 8%;
+    background: #0b0613;
+    border-top: 1px solid var(--roxo);
+    color: var(--cinza);
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    main {
+        width: 90%;
+    }
+
+    .hero-home {
+        min-height: 500px;
+        padding: 50px 7%;
+    }
+
+    .hero-imagem {
+        max-width: 75%;
+        margin: 30px auto 0;
+    }
+
+    .hero-home {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 50px 0;
+    }
+}
